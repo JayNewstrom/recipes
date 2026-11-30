@@ -24,7 +24,7 @@ body {
     font-size: 17px;
     line-height: 1.5;
     color: var(--color-text);
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -317,7 +317,7 @@ img {
 /* Footer */
 .site-footer {
     padding: 2.5rem 0 1.5rem;
-    background-color: var(--color-surface);
+    background-color: var(--color-bg);
 }
 
 .github-link {
@@ -374,8 +374,12 @@ img {
         display: none;
     }
 
+    body,
     .section {
         background: #ffffff;
+    }
+
+    .section {
         padding: 0;
     }
 
