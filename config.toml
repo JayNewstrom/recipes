@@ -1,8 +1,9 @@
-baseURL = "/"
-languageCode = "en-us"
+baseURL = "https://recipes.newstrom.life/"
+locale = "en-us"
 title = "Recipes"
 
-theme = "dot"
+[outputs]
+  home = ["HTML", "JSON"]
 
 [menu]
   [[menu.main]]

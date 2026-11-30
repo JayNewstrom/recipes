@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en-us" }}">
+{{ partial "head.html" . }}
+
+<body>
+<header class="site-header">
+    {{ partial "navigation.html" . }}
+</header>
+
+<main id="content">
+    {{ block "main" . }}{{ end }}
+</main>
+
+{{ block "footer" . }}
+    {{ partial "footer.html" (dict "ContentPath" "") }}
+{{ end }}
+
+{{ $script := resources.Get "js/main.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" defer></script>
+</body>
+
+</html>
