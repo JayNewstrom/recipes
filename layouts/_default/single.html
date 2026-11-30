@@ -1,0 +1,33 @@
+{{ define "main" }}
+    <article class="section recipe">
+        <div class="container">
+            <h1 class="page-title">{{ .Title }}</h1>
+
+            {{ with .Params.image }}
+                {{ with resources.Get (printf "images/%s" .) }}
+                    {{ $img := .Fit "1200x1200 q82" }}
+                    <img src="{{ $img.RelPermalink }}"
+                         width="{{ $img.Width }}"
+                         height="{{ $img.Height }}"
+                         alt="{{ $.Title }}"
+                         class="recipe-image"
+                         loading="lazy"
+                         decoding="async">
+                {{ end }}
+            {{ end }}
+
+            <div class="recipe-meta">
+                <p>Serves: {{ .Params.serves }}</p>
+                <p>Total Cook Time: {{ .Params.total_time_to_make }}</p>
+                <p>Prep Time: {{ .Params.time_to_prepare }}</p>
+                <p>Cook Time: {{ .Params.time_to_cook }}</p>
+            </div>
+
+            <div class="recipe-content">{{ .Content }}</div>
+        </div>
+    </article>
+{{ end }}
+{{ define "footer" }}
+    {{ $contentPath := printf "/tree/master/content/%s" .Page.File.Path }}
+    {{ partial "footer.html" (dict "ContentPath" $contentPath) }}
+{{ end }}

@@ -137,6 +137,6 @@ hugo --minify
 1. Ensure the command exits with code 0 and reports no errors or warnings.
 2. Verify the generated output in `public/<recipe-slug>/index.html` to confirm:
    - Front matter values (Serves, Prep Time, Cook Time, Total Time) render cleanly.
-   - Ingredients appear in `<div class="ingredients col-md-4 col-sm-12">`.
-   - Instructions appear in `<div class="col-md-7 offset-md-1 col-sm-12 instructions">`.
+   - Ingredients appear in `<div class="ingredients">`.
+   - Instructions appear in `<div class="instructions">`.
    - The recipe appears in relevant taxonomy pages (`public/tags/...` and `public/meal-types/...`).

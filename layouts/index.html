@@ -1,0 +1,12 @@
+{{ define "main" }}
+    <section class="section">
+        <div class="container">
+            <h1 class="page-title">All Recipes</h1>
+            <div class="card-grid">
+                {{- range sort .Site.RegularPages "Title" "asc" }}
+                    {{ partial "list_item.html" . }}
+                {{- end }}
+            </div>
+        </div>
+    </section>
+{{ end }}

@@ -1,0 +1,22 @@
+<nav class="navbar container">
+    <a class="navbar-brand" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+
+    <button class="navbar-toggler" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    </button>
+
+    <div class="navbar-menu" id="navigation">
+        <div class="search-box">
+            <input id="search" class="search-input" type="search" placeholder="Search..." autocomplete="off" aria-label="Search recipes">
+            <div id="results" class="search-results" role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <ul class="navbar-nav">
+            {{ range .Site.Menus.main }}
+                <li>
+                    <a class="nav-link" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+                </li>
+            {{ end }}
+        </ul>
+    </div>
+</nav>

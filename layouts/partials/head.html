@@ -1,0 +1,8 @@
+<head>
+    <meta charset="utf-8">
+    <title>{{ replace .Title "-" " " | title }}</title>
+    {{ hugo.Generator }}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ $styles := resources.Get "css/style.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
+</head>

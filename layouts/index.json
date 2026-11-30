@@ -1,0 +1,18 @@
+{{- $pages := slice -}}
+{{- range sort .Site.RegularPages "Title" "asc" -}}
+    {{- $tags := slice -}}
+    {{- with .Params.tags -}}
+        {{- $tags = $tags | append . -}}
+    {{- end -}}
+    {{- with (index .Params "meal-types") -}}
+        {{- $tags = $tags | append . -}}
+    {{- end -}}
+    {{- $plain := .Plain | replaceRE `\s+` " " | strings.TrimSpace -}}
+    {{- $pages = $pages | append (dict
+        "title" .Title
+        "href" .RelPermalink
+        "tags" $tags
+        "content" $plain
+    ) -}}
+{{- end -}}
+{{- $pages | jsonify -}}
