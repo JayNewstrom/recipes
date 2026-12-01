@@ -3,6 +3,9 @@
     <title>{{ replace .Title "-" " " | title }}</title>
     {{ hugo.Generator }}
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{ $favicon := resources.Get "images/favicon.svg" | fingerprint }}
+    <link rel="icon" href="{{ $favicon.RelPermalink }}" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="32x32">
     {{ $styles := resources.Get "css/style.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
 </head>

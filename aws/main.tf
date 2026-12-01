@@ -220,7 +220,15 @@ data "aws_cloudfront_cache_policy" "caching_optimized" {
 
 resource "aws_cloudfront_response_headers_policy" "security_headers" {
   name    = "RecipesSecurityHeaders"
-  comment = "Security headers including strict Content-Security-Policy"
+  comment = "Security headers including strict Content-Security-Policy and Speculation-Rules"
+
+  custom_headers_config {
+    items {
+      header   = "Speculation-Rules"
+      value    = "\"/speculation-rules.json\""
+      override = true
+    }
+  }
 
   security_headers_config {
     content_security_policy {

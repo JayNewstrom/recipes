@@ -22,6 +22,7 @@ jobs:
         uses: peaceiris/actions-hugo@v3
         with:
           version: 0.170.1
+          extended: true
       - name: Build
         run: hugo --minify
       - name: Configure AWS Credentials
@@ -31,7 +32,23 @@ jobs:
           aws-region: us-east-1
         if: github.event_name == 'push'
       - name: Sync files to S3
-        run: aws s3 sync --delete public s3://${{ secrets.AWS_BUCKET_NAME }}
+        run: |
+          aws s3 sync public s3://${{ secrets.AWS_BUCKET_NAME }} \
+            --exclude "*" \
+            --include "css/*" \
+            --include "js/*" \
+            --include "images/*" \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp public/speculation-rules.json s3://${{ secrets.AWS_BUCKET_NAME }}/speculation-rules.json \
+            --content-type "application/speculationrules+json" \
+            --cache-control "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
+          aws s3 sync public s3://${{ secrets.AWS_BUCKET_NAME }} \
+            --delete \
+            --exclude "css/*" \
+            --exclude "js/*" \
+            --exclude "images/*" \
+            --exclude "speculation-rules.json" \
+            --cache-control "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
         if: github.event_name == 'push'
       - name: Invalidate cloudfront
         run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION }} --paths "/*"

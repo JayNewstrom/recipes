@@ -5,14 +5,25 @@
 
             {{ with .Params.image }}
                 {{ with resources.Get (printf "images/%s" .) }}
-                    {{ $img := .Fit "1200x1200 q82" }}
+                    {{ $orig := . }}
+                    {{ $img := $orig.Fit "1200x1200 webp q80" }}
+                    {{ $srcset := slice }}
+                    {{ range slice 480 800 }}
+                        {{ if lt . $img.Width }}
+                            {{ $resized := $orig.Resize (printf "%dx webp q80" .) }}
+                            {{ $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $resized.Width) }}
+                        {{ end }}
+                    {{ end }}
+                    {{ $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) }}
+                    {{ $desktopWidth := math.Min 1108 (math.Round (div (mul 560.0 $img.Width) $img.Height)) | int }}
                     <img src="{{ $img.RelPermalink }}"
+                         srcset="{{ delimit $srcset ", " }}"
+                         sizes="(max-width: {{ add $desktopWidth 32 }}px) calc(100vw - 2rem), {{ $desktopWidth }}px"
                          width="{{ $img.Width }}"
                          height="{{ $img.Height }}"
                          alt="{{ $.Title }}"
                          class="recipe-image"
-                         loading="lazy"
-                         decoding="async">
+                         fetchpriority="high">
                 {{ end }}
             {{ end }}
 
