@@ -25,7 +25,7 @@ domain_name = "recipes.newstrom.life"
 cloudflare_zone = "a000a000a000a000aaa00aaa0"
 cloudflare_api_token = "aaa0aaa0"
 
-# Can also be used with wildcards like "repo:JayNewstrom/recipes:*". 
+# Must match an exact branch ref or GitHub Environment (do not use wildcards like "*").
 github_oidc_repository_slug = "repo:JayNewstrom/recipes:ref:refs/heads/master"
 ```
 

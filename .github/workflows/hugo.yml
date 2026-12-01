@@ -7,49 +7,75 @@ on:
   push:
     branches:
       - master
-    tags:
-      - .*
 
-permissions:
-  id-token: write
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - name: hugo
-        uses: peaceiris/actions-hugo@v3
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          version: 0.170.1
+          persist-credentials: false
+      - name: hugo
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: 0.170.1
           extended: true
       - name: Build
         run: hugo --minify
+      - name: Upload site artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: public-site
+          path: public/
+          if-no-files-found: error
+          retention-days: 1
+
+  deploy:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    permissions:
+      id-token: write
+    steps:
+      - name: Download site artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: public-site
+          path: public
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v5
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: ${{ secrets.AWS_ROLE }}
           aws-region: us-east-1
-        if: github.event_name == 'push'
       - name: Sync files to S3
+        env:
+          AWS_BUCKET_NAME: ${{ secrets.AWS_BUCKET_NAME }}
         run: |
-          aws s3 sync public s3://${{ secrets.AWS_BUCKET_NAME }} \
+          aws s3 sync public "s3://${AWS_BUCKET_NAME}" \
             --exclude "*" \
             --include "css/*" \
             --include "js/*" \
             --include "images/*" \
             --cache-control "public, max-age=31536000, immutable"
-          aws s3 cp public/speculation-rules.json s3://${{ secrets.AWS_BUCKET_NAME }}/speculation-rules.json \
+          aws s3 cp public/speculation-rules.json "s3://${AWS_BUCKET_NAME}/speculation-rules.json" \
             --content-type "application/speculationrules+json" \
             --cache-control "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
-          aws s3 sync public s3://${{ secrets.AWS_BUCKET_NAME }} \
+          aws s3 sync public "s3://${AWS_BUCKET_NAME}" \
             --delete \
             --exclude "css/*" \
             --exclude "js/*" \
             --exclude "images/*" \
             --exclude "speculation-rules.json" \
             --cache-control "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
-        if: github.event_name == 'push'
       - name: Invalidate cloudfront
-        run: aws cloudfront create-invalidation --distribution-id ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION }} --paths "/*"
-        if: github.event_name == 'push'
+        env:
+          AWS_CLOUDFRONT_DISTRIBUTION: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION }}
+        run: aws cloudfront create-invalidation --distribution-id "${AWS_CLOUDFRONT_DISTRIBUTION}" --paths "/*"
