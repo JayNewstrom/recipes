@@ -10,7 +10,12 @@ variable "cloudflare_zone" {
 
 variable "github_oidc_repository_slug" {
   type        = string
-  description = "GitHub OIDC subject claim pattern allowed to assume the deploy role"
+  description = "Exact GitHub OIDC subject claim allowed to assume the deploy role (e.g., repo:Owner/Repo:ref:refs/heads/master)"
+
+  validation {
+    condition     = can(regex("^repo:[^/:*?]+/[^/:*?]+:(ref:refs/heads/[^*?]+|environment:[^*?]+)$", var.github_oidc_repository_slug))
+    error_message = "github_oidc_repository_slug must target a specific branch ref or environment without wildcards (e.g., repo:Owner/Repo:ref:refs/heads/master)."
+  }
 }
 
 variable "cloudflare_api_token" {

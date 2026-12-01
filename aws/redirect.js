@@ -16,14 +16,18 @@
 
 function handler(event) {
     const request = event.request;
-    const uri = request.uri;
+    let uri = request.uri.replace(/^[/\\\s]+/, '/').replace(/[/\\]+/g, '/');
+    if (!uri.startsWith('/')) {
+        uri = '/' + uri;
+    }
+    request.uri = uri;
 
-    if (uri.match('.+/$')) {
+    if (/.+\/$/.test(uri)) {
         request.uri += 'index.html';
         return request;
     }
 
-    const prefixPath = uri.match('(.+)/index\\.html$');
+    const prefixPath = uri.match(/^(.*)\/index\.html$/);
     if (prefixPath) {
         return {
             statusCode: 301,
@@ -34,7 +38,7 @@ function handler(event) {
         };
     }
 
-    if (uri.match('/[^/.]+$')) {
+    if (/\/[^/.]+$/.test(uri)) {
         return {
             statusCode: 301,
             statusDescription: 'Moved Permanently',

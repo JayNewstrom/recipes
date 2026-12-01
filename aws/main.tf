@@ -36,6 +36,8 @@ provider "cloudflare" {
   api_token = var.cloudflare_api_token
 }
 
+data "aws_caller_identity" "current" {}
+
 data "aws_iam_policy_document" "primary_bucket_policy" {
   statement {
     sid = "AllowCloudFrontServicePrincipalReadOnly"
@@ -214,6 +216,57 @@ resource "aws_s3_bucket_public_access_block" "failover_bucket" {
   restrict_public_buckets = true
 }
 
+resource "aws_s3_bucket_lifecycle_configuration" "primary_bucket_lifecycle" {
+  depends_on = [aws_s3_bucket_versioning.primary_s3_bucket_versioning]
+
+  bucket = aws_s3_bucket.primary_s3_bucket.id
+
+  rule {
+    id     = "cleanup-versions-and-uploads"
+    status = "Enabled"
+
+    filter {}
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+
+    expiration {
+      expired_object_delete_marker = true
+    }
+
+    noncurrent_version_expiration {
+      noncurrent_days = 90
+    }
+  }
+}
+
+resource "aws_s3_bucket_lifecycle_configuration" "failover_bucket_lifecycle" {
+  provider   = aws.west
+  depends_on = [aws_s3_bucket_versioning.failover_s3_bucket_versioning]
+
+  bucket = aws_s3_bucket.failover_s3_bucket.id
+
+  rule {
+    id     = "cleanup-versions-and-uploads"
+    status = "Enabled"
+
+    filter {}
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
+
+    expiration {
+      expired_object_delete_marker = true
+    }
+
+    noncurrent_version_expiration {
+      noncurrent_days = 90
+    }
+  }
+}
+
 data "aws_cloudfront_cache_policy" "caching_optimized" {
   name = "Managed-CachingOptimized"
 }
@@ -223,6 +276,18 @@ resource "aws_cloudfront_response_headers_policy" "security_headers" {
   comment = "Security headers including strict Content-Security-Policy and Speculation-Rules"
 
   custom_headers_config {
+    items {
+      header   = "Cross-Origin-Opener-Policy"
+      value    = "same-origin"
+      override = true
+    }
+
+    items {
+      header   = "Permissions-Policy"
+      value    = "camera=(), microphone=(), geolocation=()"
+      override = true
+    }
+
     items {
       header   = "Speculation-Rules"
       value    = "\"/speculation-rules.json\""
@@ -256,12 +321,6 @@ resource "aws_cloudfront_response_headers_policy" "security_headers" {
       preload                    = true
       override                   = true
     }
-
-    xss_protection {
-      mode_block = true
-      protection = true
-      override   = true
-    }
   }
 }
 
@@ -270,7 +329,7 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
     origin_id = "s3-cloudfront-group"
 
     failover_criteria {
-      status_codes = [403, 404, 500, 502, 503, 504]
+      status_codes = [500, 502, 503, 504]
     }
 
     member {
@@ -343,7 +402,7 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
   custom_error_response {
     error_code            = 403
     response_code         = 200
-    error_caching_min_ttl = 0
+    error_caching_min_ttl = 60
     response_page_path    = "/"
   }
 
@@ -428,8 +487,6 @@ resource "aws_iam_role" "github_actions" {
         Condition = {
           StringEquals = {
             "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          }
-          StringLike = {
             "token.actions.githubusercontent.com:sub" = var.github_oidc_repository_slug
           }
         }
@@ -491,6 +548,14 @@ resource "aws_iam_role" "replication" {
         }
         Effect = "Allow"
         Sid    = ""
+        Condition = {
+          StringEquals = {
+            "aws:SourceAccount" = data.aws_caller_identity.current.account_id
+          }
+          ArnLike = {
+            "aws:SourceArn" = aws_s3_bucket.primary_s3_bucket.arn
+          }
+        }
       },
     ]
   })
