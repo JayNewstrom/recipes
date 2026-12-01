@@ -1,5 +1,3 @@
-'use strict';
-
 /*
   Copyright 2017-2019 DigitalSailors e.K.
 
@@ -16,37 +14,35 @@
   limitations under the License.
 */
 
-exports.handler = async (event) => {
-    const request = event.Records[0].cf.request;
+function handler(event) {
+    const request = event.request;
+    const uri = request.uri;
 
-    let prefixPath; // needed for 2nd condition
-
-    if (request.uri.match('.+/$')) {
+    if (uri.match('.+/$')) {
         request.uri += 'index.html';
         return request;
-    } else if (prefixPath = request.uri.match('(.+)/index.html')) {
-        const response = {
-            status: '301',
-            statusDescription: 'Moved Permanently',
-            headers: {
-                location: [{
-                    key: 'Location', value: prefixPath[1] + '/',
-                }],
-            }
-        };
-        return response;
-    } else if (request.uri.match('/[^/.]+$')) {
-        const response = {
-            status: '301',
-            statusDescription: 'Moved Permanently',
-            headers: {
-                location: [{
-                    key: 'Location', value: request.uri + '/',
-                }],
-            }
-        };
-        return response;
-    } else {
-        return request;
     }
-};
+
+    const prefixPath = uri.match('(.+)/index\\.html$');
+    if (prefixPath) {
+        return {
+            statusCode: 301,
+            statusDescription: 'Moved Permanently',
+            headers: {
+                location: { value: prefixPath[1] + '/' },
+            },
+        };
+    }
+
+    if (uri.match('/[^/.]+$')) {
+        return {
+            statusCode: 301,
+            statusDescription: 'Moved Permanently',
+            headers: {
+                location: { value: uri + '/' },
+            },
+        };
+    }
+
+    return request;
+}

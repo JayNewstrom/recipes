@@ -10,10 +10,6 @@ terraform {
       source  = "cloudflare/cloudflare"
       version = "~> 5.0"
     }
-    archive = {
-      source  = "hashicorp/archive"
-      version = "~> 2.0"
-    }
   }
 }
 
@@ -42,44 +38,56 @@ provider "cloudflare" {
 
 data "aws_iam_policy_document" "primary_bucket_policy" {
   statement {
-    sid = "1"
+    sid = "AllowCloudFrontServicePrincipalReadOnly"
 
     actions = [
       "s3:GetObject",
     ]
 
     resources = [
-      "arn:aws:s3:::${var.domain_name}/*",
+      "${aws_s3_bucket.primary_s3_bucket.arn}/*",
     ]
 
     principals {
-      type = "AWS"
+      type = "Service"
 
       identifiers = [
-        aws_cloudfront_origin_access_identity.origin_access_identity.iam_arn,
+        "cloudfront.amazonaws.com",
       ]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceArn"
+      values   = [aws_cloudfront_distribution.s3_distribution.arn]
     }
   }
 }
 
 data "aws_iam_policy_document" "failover_bucket_policy" {
   statement {
-    sid = "1"
+    sid = "AllowCloudFrontServicePrincipalReadOnly"
 
     actions = [
       "s3:GetObject",
     ]
 
     resources = [
-      "arn:aws:s3:::${var.domain_name}.failover/*",
+      "${aws_s3_bucket.failover_s3_bucket.arn}/*",
     ]
 
     principals {
-      type = "AWS"
+      type = "Service"
 
       identifiers = [
-        aws_cloudfront_origin_access_identity.origin_access_identity.iam_arn,
+        "cloudfront.amazonaws.com",
       ]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "AWS:SourceArn"
+      values   = [aws_cloudfront_distribution.s3_distribution.arn]
     }
   }
 }
@@ -182,21 +190,15 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
   }
 
   origin {
-    domain_name = aws_s3_bucket.primary_s3_bucket.bucket_regional_domain_name
-    origin_id   = "s3-cloudfront"
-
-    s3_origin_config {
-      origin_access_identity = aws_cloudfront_origin_access_identity.origin_access_identity.cloudfront_access_identity_path
-    }
+    domain_name              = aws_s3_bucket.primary_s3_bucket.bucket_regional_domain_name
+    origin_id                = "s3-cloudfront"
+    origin_access_control_id = aws_cloudfront_origin_access_control.origin_access_control.id
   }
 
   origin {
-    domain_name = aws_s3_bucket.failover_s3_bucket.bucket_regional_domain_name
-    origin_id   = "s3-cloudfront-failover"
-
-    s3_origin_config {
-      origin_access_identity = aws_cloudfront_origin_access_identity.origin_access_identity.cloudfront_access_identity_path
-    }
+    domain_name              = aws_s3_bucket.failover_s3_bucket.bucket_regional_domain_name
+    origin_id                = "s3-cloudfront-failover"
+    origin_access_control_id = aws_cloudfront_origin_access_control.origin_access_control.id
   }
 
   enabled             = true
@@ -225,10 +227,9 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
 
     viewer_protocol_policy = "redirect-to-https"
 
-    lambda_function_association {
-      event_type   = "origin-request"
-      lambda_arn   = aws_lambda_function.redirect.qualified_arn
-      include_body = false
+    function_association {
+      event_type   = "viewer-request"
+      function_arn = aws_cloudfront_function.redirect.arn
     }
   }
 
@@ -258,8 +259,12 @@ resource "aws_cloudfront_distribution" "s3_distribution" {
   wait_for_deployment = false
 }
 
-resource "aws_cloudfront_origin_access_identity" "origin_access_identity" {
-  comment = "access-identity-${var.domain_name}.s3.amazonaws.com"
+resource "aws_cloudfront_origin_access_control" "origin_access_control" {
+  name                              = "${var.domain_name}-oac"
+  description                       = "Origin access control for ${var.domain_name}"
+  origin_access_control_origin_type = "s3"
+  signing_behavior                  = "always"
+  signing_protocol                  = "sigv4"
 }
 
 resource "aws_acm_certificate" "certificate" {
@@ -372,45 +377,12 @@ resource "aws_iam_role_policy_attachment" "github_actions_publisher" {
   policy_arn = aws_iam_policy.publisher.arn
 }
 
-resource "aws_iam_role" "lambda_redirect" {
-  name = "RecipesLambdaRedirect"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect = "Allow"
-        Action = "sts:AssumeRole"
-        Principal = {
-          Service = [
-            "edgelambda.amazonaws.com",
-            "lambda.amazonaws.com",
-          ]
-        }
-      },
-    ]
-  })
-}
-
-resource "aws_iam_role_policy_attachment" "lambda_redirect_logs" {
-  role       = aws_iam_role.lambda_redirect.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
-}
-
-data "archive_file" "redirect" {
-  type        = "zip"
-  source_file = "${path.module}/redirect.js"
-  output_path = "${path.module}/redirect.zip"
-}
-
-resource "aws_lambda_function" "redirect" {
-  function_name    = "RecipesRedirectToIndex"
-  role             = aws_iam_role.lambda_redirect.arn
-  handler          = "redirect.handler"
-  runtime          = "nodejs24.x"
-  source_code_hash = data.archive_file.redirect.output_base64sha256
-  filename         = data.archive_file.redirect.output_path
-  publish          = true
+resource "aws_cloudfront_function" "redirect" {
+  name    = "RecipesRedirectToIndex"
+  runtime = "cloudfront-js-2.0"
+  comment = "Rewrite directory requests to index.html and enforce trailing slashes"
+  publish = true
+  code    = file("${path.module}/redirect.js")
 }
 
 resource "aws_iam_role" "replication" {
