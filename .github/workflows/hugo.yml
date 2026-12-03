@@ -67,14 +67,14 @@ jobs:
             --cache-control "public, max-age=31536000, immutable"
           aws s3 cp public/speculation-rules.json "s3://${AWS_BUCKET_NAME}/speculation-rules.json" \
             --content-type "application/speculationrules+json" \
-            --cache-control "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
+            --cache-control "public, max-age=0, must-revalidate, s-maxage=86400"
           aws s3 sync public "s3://${AWS_BUCKET_NAME}" \
             --delete \
             --exclude "css/*" \
             --exclude "js/*" \
             --exclude "images/*" \
             --exclude "speculation-rules.json" \
-            --cache-control "public, max-age=300, s-maxage=86400, stale-while-revalidate=86400"
+            --cache-control "public, max-age=0, must-revalidate, s-maxage=86400"
       - name: Invalidate cloudfront
         env:
           AWS_CLOUDFRONT_DISTRIBUTION: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION }}
