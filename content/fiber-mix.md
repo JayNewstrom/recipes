@@ -11,10 +11,11 @@ meal-types:
 ---
 
 {{% ingredients %}}
-- 100g Ground chia seeds
+- 50g Ground chia seeds
 - 100g Ground flax seeds
 - 100g [oat bran](https://a.co/d/06CTwBt2)
 - 50g [Potato Starch](https://anthonysgoods.com/products/anthonys-organic-potato-starch)
+- 50g [Acacia Senegal powder](https://www.microingredients.com/products/organic-acacia-powder-fiber)
 - 70g [psyllium husk powder](https://www.iherb.com/pr/149845)
 - 20g [inulin powder](https://138foods.com/products/its-just-inulin-prebiotic-fiber-32oz?variant=39619535831122)
 - 1/2 tsp [stevia powder](https://www.microingredients.com/products/organic-stevia-powder)
