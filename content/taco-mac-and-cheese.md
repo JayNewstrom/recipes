@@ -18,7 +18,7 @@ meal-types:
 - 2 onions, chopped or diced
 - 2 Tbsp minced garlic
 - 5 Tbsp taco seasoning
-- 1 lbs small dry pasta
+- 1 lb small dry pasta
 - 6 cups beef broth
 - 4 cups of sharp cheddar cheese (vegan)
 - 2 cans diced Rotel tomatoes

@@ -15,8 +15,9 @@ meal-types:
 {{% ingredients %}}
 - 3 TBSP olive oil
 - 1 pound cremini mushrooms (trimmed and sliced)
-- 2 TBSP butter
-- 3 Medium leeks (trimmed and thinly sliced)
+- 2 TBSP vegan butter
+- 3 medium leeks (trimmed and thinly sliced)
+- 2 cloves garlic, minced
 - 2.5 tsp salt, divided
 - 1 pound short pasta (penne, casarecce, pipe rigate)
 - 3 cups water
@@ -24,7 +25,7 @@ meal-types:
 - 2/3 cup dry white wine (Sauvignon  blanc)
 - 1/2 cup whole dairy free milk
 - 1 TBSP cornstarch
-- 1/2 cup Parmesan cheese
+- 1/2 cup vegan Parmesan, plus more for serving (optional)
 - 2 TBSP fresh dill
 - 2 TBSP fresh parsley
 - 1 tsp grated lemon zest and 1.5 tsp juice
@@ -38,6 +39,6 @@ meal-types:
 - While bringing to boil heat up whole milk and cornstarch mixture in small saucepan.
 - Once boiling, reduce heat to medium and simmer, stirring occasionally until about 3 minutes short of al dente (check pasta packaging).
 - Stir in thickened milk and simmer until sauce evenly coats pasta (3 min).
-- Remove from heat, stir in herbs, pepper, lemon zest and juice. Add 1/2 cup Parmesan cheese if dairy free.
+- Remove from heat, stir in herbs, pepper, lemon zest and juice. Stir in the vegan Parmesan, if using.
 - Divide into bowls and serve with more cheese if desired.
 {{% /instructions %}}

@@ -12,7 +12,7 @@ meal-types:
 ---
 
 {{% ingredients %}}
-- 1 lbs white flaky fish (tilapia, Mahi Mahi, etc) filet (rinsed and patted dry)
+- 1 lb white flaky fish (tilapia, Mahi Mahi, etc) filet (rinsed and patted dry)
 - 1 tsp olive oil
 - 1 small onion, chopped
 - 4 minced garlic cloves

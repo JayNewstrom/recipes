@@ -25,6 +25,10 @@ meal-types:
 - 1/2 tsp kosher salt
 - 1/2 cup vegan butter, melted and just slightly warm
 - 1 1/2 cups vegan cheddar cheese, shredded (I use Daiya's cheddar cutting board shreds!)
+
+#### Garlic butter topping
+- 2 tbsp vegan butter, melted
+- 1/2 tsp garlic powder
 {{% /ingredients %}}
 
 {{% instructions %}}
@@ -35,6 +39,6 @@ meal-types:
 - Stir the dry mix and wet mix together until it is about 75% combined.
 - Add in the shredded vegan cheddar cheese and stir it into the batter just until it is evenly distributed, and you can also no longer see any visible bits of flour. However, DO NOT overmix the batter, or you will have chewy biscuits!
 - Scoop and measure out flat/even 1/4 cup portions of dough per each biscuit—Lay 8 biscuits on each sheet tray, spaced at least 1/2 an inch apart from each other.
-- Place the pans of biscuits on the middle rack and bake for 9 minutes. Rotate the pans around and bake for another 9 minutes. *While these are baking, make the garlic butter.
+- Place the pans of biscuits on the middle rack and bake for 9 minutes. Rotate the pans around and bake for another 9 minutes. While they bake, stir the garlic powder into the melted vegan butter.
 - Brush the garlic butter onto the entire tops and sides of the biscuits. Place them back into the oven and bake for another 2 minutes.
 {{% /instructions %}}

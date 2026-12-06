@@ -20,7 +20,7 @@ meal-types:
 - 2 TBSP sriracha
 - 3 green onions, chopped and divided
 - 2 cans solid white tuna 
-- 2 cup cooked rice
+- 2 cups cooked rice
 - 1/2 cup peas or edamame
 - 1/4 cucumber, chopped
 - 1 avocado, sliced
@@ -34,6 +34,6 @@ meal-types:
 - Gently fold in tuna, keeping larger chunks and refrigerate 1 hour.
 - Make rice.
 - Prepare all veggies.
-- Place all ingredients in bowl (rice, veg).
-- Garnish bowls with avocado, green onions, sesame seeds, drizzle with cilantro.
+- Divide the rice and vegetables among bowls and top with the chilled tuna mixture.
+- Garnish bowls with avocado, the remaining green onions, and sesame seeds. Sprinkle with chopped cilantro.
 {{% /instructions %}}

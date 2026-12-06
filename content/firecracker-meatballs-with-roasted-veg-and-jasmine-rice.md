@@ -19,7 +19,7 @@ meal-types:
 - 4 TBSP Soy Sauce - separated
 - 1 TBSP sriracha
 - 1 cups jasmine rice
-- 1 lbs ground beef
+- 1 lb ground beef
 - 1/3 cup panko bread crumbs
 - 8 oz green beans
 {{% /ingredients %}}

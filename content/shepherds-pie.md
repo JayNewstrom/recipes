@@ -16,7 +16,7 @@ meal-types:
 #### Meat filling
 - 2 Tbsp olive oil
 - 1 cups chopped onion
-- 1 lbs 90% lean ground beef
+- 1 lb 90% lean ground beef
 - 2 tsp dried parsley leaves
 - 1 tsp dried rosemary
 - 1 tsp dried thyme leaves

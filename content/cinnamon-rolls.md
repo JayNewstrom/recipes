@@ -3,9 +3,9 @@ title: "Cinnamon Rolls"
 date: 2023-12-24T12:28:23+01:00
 draft: false
 serves: 15 rolls
-total_time_to_make: 8 to 24 hours
-time_to_prepare: 8 to 24 hours
-time_to_cook: 1 hour
+total_time_to_make: about 11 to 28 hours, including chilling, rising, and cooling
+time_to_prepare: about 10 to 27 hours, including chilling and rising
+time_to_cook: 30 to 35 minutes
 tags: 
 meal-types: 
 - breakfast

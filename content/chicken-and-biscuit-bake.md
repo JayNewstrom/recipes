@@ -21,6 +21,7 @@ meal-types:
 - 1 tsp lemon pepper
 - 1 tsp thyme
 - 1/4 tsp celery seed
+- 2 cups chicken broth
 - 1 cup dairy free whole milk
 - 1 TBSP cornstarch
 - 1 bag frozen veggies (2.5 cups)
@@ -37,10 +38,10 @@ meal-types:
 - Shred chicken throughout steps 6-9.
 - Melt butter/oil in large pot. Once melted, cook onions until softened.
 - Whisk in flour, stir constantly to prevent flour from browning (1-2 min).
-- Whisk in chicken broth, salt, pepper, lemon pepper, and sage until no lumps remain.
+- Whisk in chicken broth, salt, pepper, lemon pepper, thyme, and celery seed until no lumps remain.
 - Whisk in thickened milk and bring to light simmer until thickened. Taste for additional seasonings.
 - Add mixed veggies and shredded chicken and stir until fully incorporated
-- Transfer 9x13 inch baking dish
+- Transfer to a 9x13 inch baking dish
 - Evenly top with 8-10 biscuits cut into thirds. (You’ll have extra biscuits to bake separately.)
 - Bake in preheated oven for 20-25 min until biscuits golden brown and gravy bubbling.
 - Cool before serving and enjoy!

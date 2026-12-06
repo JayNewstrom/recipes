@@ -5,7 +5,7 @@ draft: false
 serves: 4
 total_time_to_make: 20
 time_to_prepare: 10
-time_to_cook: 2
+time_to_cook: about 2 minutes per waffle, depending on the waffle iron
 tags:
 meal-types:
 - breakfast
@@ -22,12 +22,13 @@ meal-types:
 - 1/4 tsp salt
 - 1 tsp cinnamon
 - 1 tsp nutmeg
-- 1 3/4 cups DF milk. 2 cups if using protein powder
+- 1 3/4 cups DF milk (2 cups if using protein powder)
+- 1 scoop protein powder (optional)
 {{% /ingredients %}}
 
 {{% instructions %}}
 - Large bowl, whisk eggs, sugar, vanilla extract and oil together.
-- Add flour (via spoon and level method) and xanthan gum (if using), baking powder, and salt to egg mixture until fully combined. OPTIONAL: Add 1 scoop protein powder.
+- Add flour (via spoon and level method) and xanthan gum (if using), baking powder, salt, cinnamon, and nutmeg to the egg mixture until fully combined. OPTIONAL: Add 1 scoop protein powder.
 - Stir in milk and mix until smooth.
 - Pour batter in preheated/greased waffle machine.
 - Cook according to waffle machine instructions or until golden brown.

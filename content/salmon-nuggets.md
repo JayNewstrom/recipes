@@ -13,7 +13,7 @@ meal-types:
 ---
 
 {{% ingredients %}}
-- 1 lbs salmon, skinless and cubed
+- 1 lb salmon, skinless and cubed
 - 1 tsp onion powder
 - 1 tsp paprika
 - 1/2 tsp salt

@@ -30,7 +30,7 @@ meal-types:
 - 2-3 TBSP neutral oil
 - 1 onion sliced
 - 3-4 garlic cloves finely chopped
-- 1 lbs chicken breast or thigh sliced thinly
+- 1 lb chicken breast or thigh sliced thinly
 - 4 eggs, whisked
 - 1-2 cups bean sprouts or 1 can
 - 2 red bell pepper thinly sliced

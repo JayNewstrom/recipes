@@ -14,7 +14,7 @@ meal-types:
 ---
 
 {{% ingredients %}}
-- 1 lbs shredded chicken, salt and peppered
+- 1 lb shredded chicken, salt and peppered
 - 2 cups shredded purple cabbage
 - 1-2 carrots, julienned
 - 1 cup roughly chopped cilantro

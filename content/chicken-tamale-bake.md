@@ -20,13 +20,13 @@ meal-types:
 - 8.5 oz box corn muffin mix
 - 4 oz can chopped green chilies, drained
 - 10 oz can red enchilada sauce
-- 1 lbs of raw chicken for 2 cups shredded chicken breast
+- 1 lb of raw chicken for 2 cups shredded chicken breast
 - 3/4 cups Mexican plant based cheese (if desired)
 - Toppings: Cilantro, cheese, black olives
 {{% /ingredients %}}
 
 {{% instructions %}}
-- Instant Pot 1 lbs of chicken.
+- Instant Pot 1 lb of chicken.
 - Preheat oven 400 degrees. Combine in a large bowl: milk, eggs, 1/2 TBSP taco seasoning, red pepper, corn, corn muffin mix, and green chilies.
 - Oil pie pan. Pour mixture into pie pan and bake 30 minutes.
 -  While corn mixture is baking, shred and toss the chicken in the remaining 1 TBSP taco seasoning.
