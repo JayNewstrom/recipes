@@ -21,7 +21,7 @@ meal-types:
 - 3/4 cup (180 ml) neutral oil
 - 1 cup + 2 TBSP (270 ml) hot water
 - 2/3 cup (63 g) unsweetened cocoa powder
-- 3/4 cup (63 g) sour cream
+- 3/4 cup (about 180 g) sour cream
 - 3 large eggs, room temperature
 - 2 tsp vanilla extract
 - 3/4 cup mini chocolate chips

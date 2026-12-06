@@ -20,7 +20,7 @@ meal-types:
 - 4 cloves garlic, minced
 - 3-4 medium carrots, diced
 - 4 ribs of celery, diced
-- 1 large (1 lbs) sweet potato, peeled/diced
+- 1 large (1 lb) sweet potato, peeled/diced
 - 1 yellow onion, diced
 - 3 bay leaves
 - 2 cups lactose-free vitamin D milk

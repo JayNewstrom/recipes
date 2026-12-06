@@ -14,7 +14,7 @@ meal-types:
 {{% ingredients %}}
 - 4 TBSP butter, divided
 - 3/4 sleeve of whole wheat ritz crackers, crushed
-- 1 lbs cod loin
+- 1 lb cod loin
 - 1/2 medium lemon, juiced; other half sliced into wedges
 - 1/4 cup of broth
 - 1-2 tsp of apple cider vinegar

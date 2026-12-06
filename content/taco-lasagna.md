@@ -13,7 +13,7 @@ meal-types:
 ---
 
 {{% ingredients %}}
-- 1 lbs ground beef or turkey
+- 1 lb ground beef or turkey
 - 1 onion
 - 2 bell peppers
 - 1/8 cup taco seasoning

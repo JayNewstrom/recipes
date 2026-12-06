@@ -11,7 +11,7 @@ meal-types:
 ---
 
 {{% ingredients %}}
-- 1 lbs shrimp peeled/deveined
+- 1 lb shrimp peeled/deveined
 - 1 TBSP oil
 - 1-2 TBSP cilantro
 - 1 TBSP lime juice

@@ -22,7 +22,7 @@ meal-types:
 - 1/2 tsp Dried Thyme
 - 1/2 tsp Dried Rosemary
 - 2 Large Carrots
-- 4 Large White Potatoes (~2.6lb/1200g)*
+- 4 Large White Potatoes (~2.6 lb/1,200 g)
 - 4 cups Vegetable Stock
 - 1 14oz can Coconut Milk
 - Sea Salt and Black Pepper to taste

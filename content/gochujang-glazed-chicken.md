@@ -16,7 +16,7 @@ meal-types:
 - 2 lbs Chicken breast
 - 1 tsp salt
 - 1/4 cup gochujang
-- 1/4 coconut aminos
+- 1/4 cup coconut aminos
 - 2 TBSP rice wine vinegar
 - 2 TBSP maple syrup
 - 1-2 TBSP sesame oil
@@ -28,12 +28,12 @@ meal-types:
 - Start veg if longer cooking veg
 - Start air fryer or grill
 - Trim chicken
-- Whisk liquid ingredients in a small to medium bowl
-- Save 1/4 cup and set aside
-- Liberally baste chicken with sauce, ok to marinate prior as desired
+- Whisk the gochujang, coconut aminos, vinegar, maple syrup, and sesame oil in a small to medium bowl
+- Reserve 1/4 cup of glaze in a separate bowl before basting
+- Season the chicken with salt and liberally baste it with sauce, ok to marinate prior as desired
 - Air fry or grill chicken
 - Shorter cooking veg should be started now
 - Cut chicken after cooked into strips or bite sized
 - Add base, side veg and chicken to plate or bowl
-- Garnish with optional ingredients as desired
+- Drizzle the reserved glaze over the cooked chicken and garnish as desired
 {{% /instructions %}}

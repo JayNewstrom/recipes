@@ -27,12 +27,16 @@ meal-types:
 - 1/4 cup water
 - 1 tablespoon olive or salad oil
 - 1 teaspoon salt
+
+#### Serving
+- 2 cups marinara sauce, warmed
+- Extra grated Parmesan, optional
 {{% /ingredients %}}
 
 {{% instructions %}}
 #### Filling
 - Heat a skillet over medium-high heat. Add the ground beef, onion, and garlic and cook, stirring frequently, until the beef is cooked and the onion is tender.
-- Drain off any excess grease. Remove the skillet from the heat and stir in the parsley, and salt. Mix well then stir in the egg. 
+- Drain off any excess grease. Remove the skillet from the heat and stir in the parsley, Parmesan, and salt. Mix well then stir in the egg.
 - Transfer the beef mixture to a covered container and refrigerate while you prepare the rest of the recipe.
 
 #### Dough

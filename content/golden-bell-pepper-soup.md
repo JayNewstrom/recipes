@@ -28,16 +28,16 @@ meal-types:
 - 2 cups diced butternut squash
 - 4 cups vegetable broth
 - 1 tablespoon thyme
-- 2 teaspoon dried sage
-- 2 teaspoon smoked paprika
+- 2 teaspoons dried sage
+- 2 teaspoons smoked paprika
 - 1 teaspoon chipotle chili
 {{% /ingredients %}}
 
 {{% instructions %}}
 - Heat the olive oil in a large pot over medium-high heat.
 - Add the onion, carrots, celery and salt and pepper to the pot and sauté for 3 to 4 minutes, or until the onions are translucent.
-- Add the bell peppers and simmer for another 6 minutes.
-- Add the butternut squash, broth, thyme, and sage and bring to a boil over high heat. Then reduce to a simmer and cook for 20 minutes.
+- Add the bell peppers and sauté for another 6 minutes.
+- Add the butternut squash, broth, thyme, sage, smoked paprika, and chipotle chili and bring to a boil over high heat. Then reduce to a simmer and cook for 20 minutes.
 - Blend all ingredients with an immersion blender.
 - Serve immediately or keep in the fridge for up to 3 days.
 {{% /instructions %}}

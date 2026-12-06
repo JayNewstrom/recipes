@@ -3,7 +3,7 @@ title: "Balsamic Rosemary Meat Topping Sauce"
 date: 2023-07-15T12:50:35-06:00
 draft: false
 serves: 2
-total_time_to_make: 5
+total_time_to_make: 15
 time_to_prepare: 5
 time_to_cook: 10
 tags:
@@ -30,5 +30,5 @@ meal-types:
 - Bring to simmer, stirring occasionally until reduced (3-4 minutes).
 - Season generously with pepper.
 - Turn off heat and stir in garlic herb butter until melted.
-- Healthily drizzle over meat (chicken, pork, steak, etc).
+- Drizzle generously over meat (chicken, pork, steak, etc).
 {{% /instructions %}}

@@ -24,7 +24,7 @@ meal-types:
 - 1 tsp salt
 - 1/2 tsp pepper
 - 1 c cherry tomatoes halved (optional)
-- 1 lbs meat (cooked shrimp, chicken)
+- 1 lb meat (cooked shrimp, chicken)
 - 3 c sugar snap peas, halved
 - 1/3 cup finely shredded parmesan/reggiano cheese
 {{% /ingredients %}}

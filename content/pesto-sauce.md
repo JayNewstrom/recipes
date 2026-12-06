@@ -17,7 +17,7 @@ image: pesto-sauce.jpg
 {{% ingredients %}}
 - 3 cups packed basil leaves
 - 3/4 cup Olive oil
-- 1/2 cup pine + extra to sprinkle on top
+- 1/2 cup pine nuts + extra to sprinkle on top
 - 3 cloves of garlic
 - Salt and pepper to taste
 {{% /ingredients %}}

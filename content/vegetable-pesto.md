@@ -25,7 +25,7 @@ meal-types:
 - 1 tsp salt
 - 1/2 tsp black pepper
 - 1 cup cherry tomatoes halved OR 1 can diced tomato
-- 1 lbs shrimp or chicken
+- 1 lb shrimp or chicken
 - 3 cups sugar snap peas, halved
 - 1/3 cup finely shredded Parmigiano-Reggiano cheese, plus to top
 {{% /ingredients %}}
