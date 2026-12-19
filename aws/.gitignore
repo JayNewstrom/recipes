@@ -2,3 +2,5 @@
 /*.tfstate
 /*.tfstate.backup
 /.terraform
+/.terraform.tfstate.lock.info
+/redirect.zip
