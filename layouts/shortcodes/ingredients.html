@@ -1,6 +1,14 @@
 {{ $_hugo_config := `{ "version": 1 }` }}
 
-<div class="ingredients">
+{{ $scalable := .Page.Params.scalable }}
+<div class="ingredients"{{ if $scalable }} data-scalable="true"{{ end }}>
+    {{ if $scalable }}
+    <div class="scale-toggle" role="group" aria-label="Scale recipe">
+        <button type="button" class="scale-btn is-active" data-scale="1" aria-pressed="true">1x</button>
+        <button type="button" class="scale-btn" data-scale="2" aria-pressed="false">2x</button>
+        <button type="button" class="scale-btn" data-scale="4" aria-pressed="false">4x</button>
+    </div>
+    {{ end }}
     <h3>Ingredients</h3>
     {{ .Inner }}
 </div>

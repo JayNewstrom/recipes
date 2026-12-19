@@ -6,6 +6,7 @@ serves: 0
 total_time_to_make: 0
 time_to_prepare: 0
 time_to_cook: 0
+scalable: true
 tags:
 meal-types:
 ---

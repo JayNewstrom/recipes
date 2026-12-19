@@ -28,6 +28,145 @@
         });
     });
 
+    // Optional 1x / 2x / 4x ingredient scaling
+    var scalableIngredients = document.querySelector('.ingredients[data-scalable="true"]');
+    if (scalableIngredients) {
+        var unicodeFractions = {
+            '\u00bc': '1/4',
+            '\u00bd': '1/2',
+            '\u00be': '3/4',
+            '\u2153': '1/3',
+            '\u2154': '2/3',
+            '\u2155': '1/5',
+            '\u2156': '2/5',
+            '\u2157': '3/5',
+            '\u2158': '4/5',
+            '\u2159': '1/6',
+            '\u215a': '5/6',
+            '\u215b': '1/8',
+            '\u215c': '3/8',
+            '\u215d': '5/8',
+            '\u215e': '7/8'
+        };
+        var unicodeFracRe = /[\u00bc\u00bd\u00be\u2153-\u215e]/g;
+
+        function normalizeFractions(str) {
+            return str.replace(unicodeFracRe, function (ch) {
+                return unicodeFractions[ch] ? ' ' + unicodeFractions[ch] : ch;
+            });
+        }
+
+        function parseValue(raw) {
+            var s = normalizeFractions(raw).trim();
+            var mixed = s.match(/^(\d+)\s+(\d+)\/(\d+)$/);
+            if (mixed) {
+                return parseInt(mixed[1], 10) + parseInt(mixed[2], 10) / parseInt(mixed[3], 10);
+            }
+            var frac = s.match(/^(\d+)\/(\d+)$/);
+            if (frac) {
+                return parseInt(frac[1], 10) / parseInt(frac[2], 10);
+            }
+            return parseFloat(s);
+        }
+
+        function formatValue(num) {
+            var rounded = Math.round(num * 1000) / 1000;
+            var whole = Math.floor(rounded);
+            var rem = rounded - whole;
+            if (Math.abs(rem) < 0.01) {
+                return String(whole);
+            }
+            var commonDenoms = [2, 3, 4, 8];
+            for (var i = 0; i < commonDenoms.length; i++) {
+                var d = commonDenoms[i];
+                var n = Math.round(rem * d);
+                if (n > 0 && n < d && Math.abs(rem - n / d) < 0.02) {
+                    return (whole > 0 ? whole + ' ' : '') + n + '/' + d;
+                }
+            }
+            return String(Math.round(num * 100) / 100);
+        }
+
+        function getFirstTextNode(el) {
+            var node = el.firstChild;
+            while (node) {
+                if (node.nodeType === 3 && node.nodeValue.trim().length > 0) {
+                    return node;
+                }
+                node = node.nextSibling;
+            }
+            return null;
+        }
+
+        var numPart = '(?:\\d+\\s+\\d+/\\d+|\\d+\\s*[\u00bc\u00bd\u00be\u2153-\u215e]|\\d+/\\d+|[\u00bc\u00bd\u00be\u2153-\u215e]|\\d+(?:\\.\\d+)?)';
+        var leadingQtyRe = new RegExp('^(\\s*)(' + numPart + ')(\\s*(?:-|to)\\s*(' + numPart + '))?');
+
+        var scalableItems = [];
+        scalableIngredients.querySelectorAll('ul li').forEach(function (li) {
+            var textNode = getFirstTextNode(li);
+            if (!textNode) {
+                return;
+            }
+            var original = textNode.nodeValue;
+            var match = original.match(leadingQtyRe);
+            if (!match) {
+                return;
+            }
+            var firstVal = parseValue(match[2]);
+            if (isNaN(firstVal)) {
+                return;
+            }
+            var sep = '';
+            var secondVal = null;
+            if (match[3] && match[4]) {
+                sep = match[3].slice(0, match[3].length - match[4].length);
+                secondVal = parseValue(match[4]);
+            }
+            scalableItems.push({
+                node: textNode,
+                prefix: match[1],
+                first: firstVal,
+                sep: sep,
+                second: secondVal,
+                rest: original.slice(match[0].length),
+                original: original
+            });
+        });
+
+        var servesEl = document.querySelector('.serves-value');
+        var baseServes = servesEl ? parseFloat(servesEl.textContent) : 0;
+
+        var scaleButtons = scalableIngredients.querySelectorAll('.scale-btn');
+        scaleButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var factor = parseFloat(btn.getAttribute('data-scale')) || 1;
+                scaleButtons.forEach(function (b) {
+                    var active = b === btn;
+                    b.classList.toggle('is-active', active);
+                    b.setAttribute('aria-pressed', String(active));
+                });
+
+                scalableItems.forEach(function (entry) {
+                    if (factor === 1) {
+                        entry.node.nodeValue = entry.original;
+                        return;
+                    }
+                    var text = entry.prefix + formatValue(entry.first * factor);
+                    if (entry.second !== null && !isNaN(entry.second)) {
+                        text += entry.sep + formatValue(entry.second * factor);
+                    }
+                    entry.node.nodeValue = text + entry.rest;
+                });
+
+                if (servesEl && baseServes > 0) {
+                    servesEl.textContent = factor === 1
+                        ? String(baseServes)
+                        : formatValue(baseServes * factor);
+                }
+            });
+        });
+    }
+
     // Lazy-loaded client-side recipe search
     var searchInput = document.getElementById('search');
     var resultsEl = document.getElementById('results');

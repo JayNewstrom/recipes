@@ -28,7 +28,7 @@
             {{ end }}
 
             <div class="recipe-meta">
-                <p>Serves: {{ .Params.serves }}</p>
+                <p>Serves: <span class="serves-value">{{ .Params.serves }}</span></p>
                 <p>Total Cook Time: {{ .Params.total_time_to_make }}</p>
                 <p>Prep Time: {{ .Params.time_to_prepare }}</p>
                 <p>Cook Time: {{ .Params.time_to_cook }}</p>
