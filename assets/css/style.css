@@ -241,6 +241,7 @@ img {
     box-shadow: var(--shadow-md);
     transition: box-shadow 0.25s ease;
     text-decoration: none;
+    contain: layout style;
 }
 
 .recipe-card:hover,
@@ -357,6 +358,8 @@ img {
 .site-footer {
     padding: 2.5rem 0 1.5rem;
     background-color: var(--color-bg);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 88px;
 }
 
 .github-link {

@@ -15,8 +15,13 @@
     {{ partial "footer.html" (dict "ContentPath" "") }}
 {{ end }}
 
-{{ $script := resources.Get "js/main.js" | minify | fingerprint }}
+{{- $searchScript := resources.Get "js/search.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint -}}
+{{- $script := resources.Get "js/main.js" | js.Build (dict "minify" true "target" "es2020" "params" (dict "searchScript" $searchScript.RelPermalink)) | fingerprint -}}
 <script src="{{ $script.RelPermalink }}" defer></script>
+{{- if .Params.scalable -}}
+{{- $scaleScript := resources.Get "js/scale.js" | js.Build (dict "minify" true "target" "es2020") | fingerprint -}}
+<script src="{{ $scaleScript.RelPermalink }}" defer></script>
+{{- end -}}
 </body>
 
 </html>

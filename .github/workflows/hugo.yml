@@ -24,8 +24,15 @@ jobs:
         with:
           hugo-version: 0.170.1
           extended: true
+      - name: Cache Hugo resources
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/hugo_cache
+          key: hugo-cache-${{ runner.os }}-${{ hashFiles('assets/images/**', 'layouts/_default/single.html') }}
+          restore-keys: |
+            hugo-cache-${{ runner.os }}-
       - name: Build
-        run: hugo --minify
+        run: hugo --minify --cacheDir "${{ runner.temp }}/hugo_cache"
       - name: Upload site artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -61,18 +68,27 @@ jobs:
         run: |
           aws s3 sync public "s3://${AWS_BUCKET_NAME}" \
             --exclude "*" \
+            --include "images/*.avif" \
+            --content-type "image/avif" \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync public "s3://${AWS_BUCKET_NAME}" \
+            --exclude "*" \
             --include "css/*" \
             --include "js/*" \
             --include "images/*" \
+            --exclude "images/*.avif" \
             --cache-control "public, max-age=31536000, immutable"
+          aws s3 cp public/favicon.ico "s3://${AWS_BUCKET_NAME}/favicon.ico" \
+            --cache-control "public, max-age=2592000, s-maxage=2592000"
           aws s3 cp public/speculation-rules.json "s3://${AWS_BUCKET_NAME}/speculation-rules.json" \
             --content-type "application/speculationrules+json" \
-            --cache-control "public, max-age=0, must-revalidate, s-maxage=86400"
+            --cache-control "public, max-age=86400, s-maxage=86400"
           aws s3 sync public "s3://${AWS_BUCKET_NAME}" \
             --delete \
             --exclude "css/*" \
             --exclude "js/*" \
             --exclude "images/*" \
+            --exclude "favicon.ico" \
             --exclude "speculation-rules.json" \
             --cache-control "public, max-age=0, must-revalidate, s-maxage=86400"
       - name: Invalidate cloudfront

@@ -1,9 +1,8 @@
 baseURL = "https://recipes.newstrom.life/"
 locale = "en-us"
 title = "Recipes"
-
-[outputs]
-  home = ["HTML", "JSON"]
+disableKinds = ["RSS"]
+disableHugoGeneratorInject = true
 
 [menu]
   [[menu.main]]

@@ -1,0 +1,71 @@
+{{- $stop := dict
+    "about" true "above" true "according" true "add" true "after" true "all" true
+    "almost" true "already" true "also" true "always" true "and" true "another" true
+    "are" true "around" true "aside" true "away" true "back" true "because" true
+    "been" true "before" true "begin" true "beginning" true "begins" true "being" true
+    "best" true "between" true "bit" true "both" true "bowl" true "bowls" true
+    "bring" true "can" true "carefully" true "check" true "chop" true "chopped" true
+    "coarsely" true "cold" true "combine" true "combined" true "completely" true
+    "constantly" true "continue" true "continuing" true "cook" true "cooked" true
+    "cooking" true "cool" true "could" true "couple" true "cover" true "cup" true
+    "cups" true "cut" true "degrees" true "desired" true "dice" true "diced" true
+    "directions" true "dish" true "divided" true "does" true "doesn" true "done" true
+    "dont" true "down" true "drained" true "during" true "each" true "easy" true
+    "either" true "enough" true "especially" true "even" true "evenly" true "every" true
+    "extra" true "few" true "finally" true "finely" true "finish" true "finished" true
+    "first" true "five" true "flip" true "foil" true "for" true "fork" true "four" true
+    "frequently" true "fresh" true "freshly" true "from" true "fully" true "gently" true
+    "good" true "great" true "ground" true "half" true "has" true "have" true "heat" true
+    "high" true "hot" true "hour" true "hours" true "immediately" true "inch" true
+    "inches" true "ingredients" true "instructions" true "into" true "just" true
+    "keep" true "knife" true "large" true "last" true "lbs" true "least" true "less" true
+    "let" true "lid" true "lightly" true "like" true "little" true "low" true "make" true
+    "many" true "med" true "medium" true "melted" true "might" true "min" true
+    "minced" true "minute" true "minutes" true "mix" true "mixture" true "more" true
+    "most" true "mostly" true "much" true "need" true "needed" true "next" true
+    "nice" true "not" true "occasionally" true "once" true "one" true "only" true
+    "onto" true "optional" true "other" true "ounce" true "ounces" true "out" true
+    "over" true "overnight" true "package" true "pan" true "paper" true "peeled" true
+    "piece" true "pieces" true "place" true "plate" true "plates" true "plus" true
+    "pot" true "pound" true "pounds" true "pour" true "prep" true "put" true "quick" true
+    "quickly" true "ready" true "really" true "reduce" true "remaining" true "remove" true
+    "repeat" true "rinsed" true "room" true "roughly" true "rounds" true "same" true
+    "second" true "seeded" true "serve" true "serving" true "set" true "several" true
+    "should" true "side" true "simple" true "six" true "slice" true "sliced" true
+    "slightly" true "slowly" true "small" true "softened" true "some" true "spatula" true
+    "spoon" true "start" true "starting" true "starts" true "step" true "steps" true
+    "still" true "stir" true "stirring" true "strips" true "such" true "super" true
+    "sure" true "tablespoon" true "tablespoons" true "taste" true "tbsp" true
+    "teaspoon" true "teaspoons" true "temp" true "temperature" true "than" true
+    "that" true "the" true "their" true "them" true "then" true "there" true "they" true
+    "thick" true "thin" true "thinly" true "third" true "this" true "thoroughly" true
+    "three" true "through" true "time" true "timer" true "times" true "together" true
+    "top" true "total" true "towel" true "transfer" true "tray" true "trimmed" true
+    "tsp" true "turn" true "two" true "until" true "use" true "using" true "very" true
+    "warm" true "well" true "what" true "when" true "where" true "which" true "while" true
+    "whole" true "will" true "with" true "would" true "you" true "your" true
+-}}
+{{- $entries := slice -}}
+{{- range sort site.RegularPages "Title" "asc" -}}
+    {{- $tags := slice -}}
+    {{- with .Params.tags -}}
+        {{- $tags = $tags | append . -}}
+    {{- end -}}
+    {{- with (index .Params "meal-types") -}}
+        {{- $tags = $tags | append . -}}
+    {{- end -}}
+    {{- $tagsStr := delimit $tags " " | lower -}}
+    {{- $known := findRE `[\p{L}][\p{L}0-9]*` (printf "%s %s" (.Title | lower) $tagsStr) | uniq -}}
+    {{- $tokens := findRE `[\p{L}][\p{L}0-9]*` (.Plain | lower) | uniq -}}
+    {{- $words := slice -}}
+    {{- range $tokens -}}
+        {{- if and (ge (len .) 3) (not (index $stop .)) (not (in $known .)) -}}
+            {{- $words = $words | append . -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $slug := strings.Trim .RelPermalink "/" -}}
+    {{- $entries = $entries | append (slice .Title $slug $tagsStr (delimit $words " ") | jsonify) -}}
+{{- end -}}
+{{- $json := printf "[%s]" (delimit $entries ",") -}}
+{{- $res := resources.FromString "js/search-index.json" $json | fingerprint -}}
+{{- return $res -}}

@@ -7,7 +7,8 @@
 
     <div class="navbar-menu" id="navigation">
         <div class="search-box">
-            <input id="search" class="search-input" type="search" placeholder="Search..." autocomplete="off" aria-label="Search recipes">
+            {{- $searchIndex := partialCached "search-index.html" . -}}
+            <input id="search" class="search-input" type="search" placeholder="Search..." autocomplete="off" aria-label="Search recipes" data-index="{{ $searchIndex.RelPermalink }}">
             <div id="results" class="search-results" role="listbox" aria-label="Search results"></div>
         </div>
 

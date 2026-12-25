@@ -6,24 +6,35 @@
             {{ with .Params.image }}
                 {{ with resources.Get (printf "images/%s" .) }}
                     {{ $orig := . }}
-                    {{ $img := $orig.Fit "1200x1200 webp q80" }}
-                    {{ $srcset := slice }}
-                    {{ range slice 480 800 }}
-                        {{ if lt . $img.Width }}
-                            {{ $resized := $orig.Resize (printf "%dx webp q80" .) }}
-                            {{ $srcset = $srcset | append (printf "%s %dw" $resized.RelPermalink $resized.Width) }}
+                    {{ $webpMax := $orig.Fit "1200x1120 webp q75" }}
+                    {{ $avifMax := $orig.Fit "1200x1120 avif q50" }}
+                    {{ $avifSrcset := slice }}
+                    {{ $webpSrcset := slice }}
+                    {{ range slice 400 640 960 }}
+                        {{ if lt (add . 120) $webpMax.Width }}
+                            {{ $avifResized := $orig.Resize (printf "%dx avif q50" .) }}
+                            {{ $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifResized.RelPermalink $avifResized.Width) }}
+                            {{ $webpResized := $orig.Resize (printf "%dx webp q75" .) }}
+                            {{ $webpSrcset = $webpSrcset | append (printf "%s %dw" $webpResized.RelPermalink $webpResized.Width) }}
                         {{ end }}
                     {{ end }}
-                    {{ $srcset = $srcset | append (printf "%s %dw" $img.RelPermalink $img.Width) }}
-                    {{ $desktopWidth := math.Min 1108 (math.Round (div (mul 560.0 $img.Width) $img.Height)) | int }}
-                    <img src="{{ $img.RelPermalink }}"
-                         srcset="{{ delimit $srcset ", " }}"
-                         sizes="(max-width: {{ add $desktopWidth 32 }}px) calc(100vw - 2rem), {{ $desktopWidth }}px"
-                         width="{{ $img.Width }}"
-                         height="{{ $img.Height }}"
-                         alt="{{ $.Title }}"
-                         class="recipe-image"
-                         fetchpriority="high">
+                    {{ $avifSrcset = $avifSrcset | append (printf "%s %dw" $avifMax.RelPermalink $avifMax.Width) }}
+                    {{ $webpSrcset = $webpSrcset | append (printf "%s %dw" $webpMax.RelPermalink $webpMax.Width) }}
+                    {{ $desktopWidth := math.Min 1108 (math.Round (div (mul 560.0 $webpMax.Width) $webpMax.Height)) | int }}
+                    {{ $sizes := printf "(max-width: %dpx) calc(100vw - 2rem), %dpx" (add $desktopWidth 32) $desktopWidth }}
+                    <picture>
+                        <source type="image/avif"
+                                srcset="{{ delimit $avifSrcset ", " }}"
+                                sizes="{{ $sizes }}">
+                        <img src="{{ $webpMax.RelPermalink }}"
+                             srcset="{{ delimit $webpSrcset ", " }}"
+                             sizes="{{ $sizes }}"
+                             width="{{ $webpMax.Width }}"
+                             height="{{ $webpMax.Height }}"
+                             alt="{{ $.Title }}"
+                             class="recipe-image"
+                             fetchpriority="high">
+                    </picture>
                 {{ end }}
             {{ end }}
 
